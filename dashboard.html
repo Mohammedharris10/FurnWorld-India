@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FURNWORLD INDIA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-building"></i>
+                <h2>FURNWORLD INDIA</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-module="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-module="materials">
+                    <i class="fas fa-boxes"></i>
+                    <span>Raw Materials</span>
+                </a>
+                <a href="#" class="nav-item" data-module="customers">
+                    <i class="fas fa-users"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="#" class="nav-item" data-module="workorders">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>Work Orders</span>
+                </a>
+                <a href="#" class="nav-item" data-module="employees">
+                    <i class="fas fa-user-tie"></i>
+                    <span>Employee Salary</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary btn-block" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="top-bar-content">
+                    <h3 id="pageTitle">Dashboard</h3>
+                    <div class="user-info">
+                        <span id="currentUser"></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Overview -->
+            <section id="dashboardView" class="module-view active">
+                <div class="welcome-section">
+                    <h1>Welcome to FURNWORLD INDIA</h1>
+                    <p>Admin Follow-Up Management System</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon materials">
+                            <i class="fas fa-boxes"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="materialsCount">0</h3>
+                            <p>Raw Materials</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon customers">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="customersCount">0</h3>
+                            <p>Customers</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon workorders">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="workordersCount">0</h3>
+                            <p>Work Orders</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon employees">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="employeesCount">0</h3>
+                            <p>Employee Records</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Raw Materials Module -->
+            <section id="materialsView" class="module-view">
+                <div class="module-header">
+                    <h2>Production Raw Materials Stock</h2>
+                    <div class="module-actions">
+                        <button class="btn btn-primary" id="addMaterialBtn">
+                            <i class="fas fa-plus"></i> Add Material
+                        </button>
+                        <button class="btn btn-success" id="exportMaterialsBtn">
+                            <i class="fas fa-file-excel"></i> Export to Excel
+                        </button>
+                    </div>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="materialsSearch" placeholder="Search materials...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="materialsTable">
+                        <thead>
+                            <tr>
+                                <th>Material ID</th>
+                                <th>Material Name</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Unit</th>
+                                <th>Supplier</th>
+                                <th>Last Updated</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="materialsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Customers Module -->
+            <section id="customersView" class="module-view">
+                <div class="module-header">
+                    <h2>Customer Details for Sales</h2>
+                    <div class="module-actions">
+                        <button class="btn btn-primary" id="addCustomerBtn">
+                            <i class="fas fa-plus"></i> Add Customer
+                        </button>
+                        <button class="btn btn-success" id="exportCustomersBtn">
+                            <i class="fas fa-file-excel"></i> Export to Excel
+                        </button>
+                    </div>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="customersSearch" placeholder="Search customers...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="customersTable">
+                        <thead>
+                            <tr>
+                                <th>Customer ID</th>
+                                <th>Customer Name</th>
+                                <th>Contact Number</th>
+                                <th>Email</th>
+                                <th>Address</th>
+                                <th>Total Orders</th>
+                                <th>Last Order Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Work Orders Module -->
+            <section id="workordersView" class="module-view">
+                <div class="module-header">
+                    <h2>Production Work Order List</h2>
+                    <div class="module-actions">
+                        <button class="btn btn-primary" id="addWorkOrderBtn">
+                            <i class="fas fa-plus"></i> Add Work Order
+                        </button>
+                        <button class="btn btn-success" id="exportWorkOrdersBtn">
+                            <i class="fas fa-file-excel"></i> Export to Excel
+                        </button>
+                    </div>
+                </div>
+                <div class="filter-bar">
+                    <div class="search-bar">
+                        <input type="text" id="workordersSearch" placeholder="Search work orders...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="date-filter">
+                        <input type="date" id="workordersDateFilter">
+                        <button class="btn btn-secondary" id="filterTodayBtn">Today</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="workordersTable">
+                        <thead>
+                            <tr>
+                                <th>Work Order ID</th>
+                                <th>Order Date</th>
+                                <th>Customer Name</th>
+                                <th>Product Details</th>
+                                <th>Quantity</th>
+                                <th>Status</th>
+                                <th>Priority</th>
+                                <th>Assigned To</th>
+                                <th>Completion Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="workordersTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Employee Salary Module -->
+            <section id="employeesView" class="module-view">
+                <div class="module-header">
+                    <h2>Employee Daily Salary Details</h2>
+                    <div class="module-actions">
+                        <button class="btn btn-primary" id="addEmployeeBtn">
+                            <i class="fas fa-plus"></i> Add Record
+                        </button>
+                        <button class="btn btn-success" id="exportEmployeesBtn">
+                            <i class="fas fa-file-excel"></i> Export to Excel
+                        </button>
+                    </div>
+                </div>
+                <div class="filter-bar">
+                    <div class="search-bar">
+                        <input type="text" id="employeesSearch" placeholder="Search employees...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="date-filter">
+                        <input type="date" id="employeesDateFilter">
+                        <button class="btn btn-secondary" id="clearDateFilterBtn">Clear</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="employeesTable">
+                        <thead>
+                            <tr>
+                                <th>Employee ID</th>
+                                <th>Employee Name</th>
+                                <th>Date</th>
+                                <th>Designation</th>
+                                <th>Daily Rate</th>
+                                <th>Hours Worked</th>
+                                <th>Overtime Hours</th>
+                                <th>Total Salary</th>
+                                <th>Payment Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeesTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Modals will be dynamically created by JS -->
+    <div id="modalContainer"></div>
+
+    <script src="lib/xlsx.full.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/materials.js"></script>
+    <script src="js/customers.js"></script>
+    <script src="js/workorders.js"></script>
+    <script src="js/employees.js"></script>
+    <script src="js/excel-export.js"></script>
+</body>
+</html>
+
